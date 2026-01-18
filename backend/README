@@ -1,0 +1,5 @@
+# make sure you're in backend directory
+# start up the server
+node index.js
+
+# 

@@ -1,0 +1,23 @@
+{
+  "name": "Confluence-Sync",
+  "version": "1.0.0",
+  "description": "Figma Plugin to sync text with Confluence",
+  "main": "main.js",
+  "scripts": {
+    "lint": "eslint . --ext .js,.ts",
+    "lint:fix": "eslint . --ext .js,.ts --fix"
+  },
+  "author": "",
+  "license": "",
+  "devDependencies": {
+    "@figma/eslint-plugin-figma-plugins": "*",
+    "eslint": "^8.54.0"
+  },
+  "eslintConfig": {
+    "extends": [
+      "eslint:recommended",
+      "plugin:figma-plugins/recommended"
+    ],
+    "root": true
+  }
+}

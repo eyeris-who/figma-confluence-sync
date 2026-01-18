@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h3>Sync Text from Confluence</h3>
+    <input id="jsonInputs" placeholder="Paste Confluence JSON" />
+    <button id="syncBtn">Sync Text</button>
+    <button id="syncALl">Sync All</button>
+    <button id="check">Status Check</button>
+
+    <script>
+      const btn = document.getElementById('syncBtn');
+      btn.onclick = () => {
+        // Parse JSON input
+        const jsonInputs = document.getElementById('jsonInputs').value;
+        const parsedJson = JSON.parse(jsonInputs);
+        const pageId = parsedJson.pageId;
+        const anchor = parsedJson.anchor;
+        const contentHash = parsedJson.contentHash;
+        const text = parsedJson.text;
+
+        parent.postMessage({ pluginMessage: {
+          type: 'update-text',
+          payload: { pageId, anchor, contentHash, text }
+        }}, '*');
+      };
+
+      const btnAll = document.getElementById('syncALl');
+      btnAll.onclick = () => {
+        parent.postMessage({ pluginMessage: {
+          type: 'update-all-texts'
+        }}, '*');
+      };
+
+      const checkBtn = document.getElementById('check');
+      checkBtn.onclick = () => {
+        parent.postMessage({ pluginMessage: {
+          type: 'status-check'
+        }}, '*');
+      };
+    </script>
+  </body>
+</html>
